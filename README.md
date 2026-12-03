@@ -1,7 +1,8 @@
-# TikTok Mental Health Classifier
+# TikTok Psych/ND Classifier
 
-Two-pass LLM pipeline that classifies TikTok videos as mental-health-related
-based on text metadata (description, transcript, suggested words).
+Two-pass LLM pipeline that classifies TikTok videos for relevance to a
+psychiatric or neurodevelopmental condition, based on text metadata
+(description, transcript, suggested words).
 
 This is the third stage of the TikTok data pipeline:
 `tiktok-donations-backend` → `tiktok-scraper` → `tiktok-training-data` → **`tiktok-classifier`**.
@@ -12,11 +13,11 @@ Input metadata comes from `../pipeline-data/02-metadata/tiktok_metadata.parquet`
 
 - **Pass 1 — screen** (`--stage screen`): liberal first pass over all videos.
   Casts a wide net; false positives are acceptable.
-  Writes `is_mental_health_broad_<model>` to the parquet.
+  Writes `is_psych_neurodev_broad_<model>` to the parquet.
 - **Pass 2 — classify** (`--stage classify`): fine-grained second pass over
   screen-passing rows only. Requires genuine engagement with a recognised
-  mental health condition.
-  Writes `is_mental_health_<model>` and optionally `is_mental_health_<model>_rationale`.
+  psychiatric or neurodevelopmental condition.
+  Writes `is_psych_neurodev_narrow_<model>` and optionally `is_psych_neurodev_narrow_<model>_rationale`.
 
 Both stages support atomic checkpointing: safe to interrupt and resubmit —
 already-classified rows are skipped on resume.
@@ -50,7 +51,7 @@ ollama pull gemma4:27b-it-qat   # or any instruct model
 # Optionally edit prompts.py, then:
 python classify.py ../pipeline-data/02-metadata/tiktok_metadata.parquet \
   --stage classify --evaluate ../pipeline-data/03-handcoded/handcoded_examples.csv \
-  --filter is_superficial_mental_health_handcoded=TRUE \
+  --filter is_psych_neurodev_broad_human=TRUE \
   --rationale --backend ollama -v
 ```
 
@@ -64,7 +65,7 @@ appended to `experiment_log.csv` for comparison across runs.
 - **Two-pass rather than one**: the screen pass uses a high-recall prompt to avoid
   losing edge cases; the classify pass applies stricter criteria only to the ~8% of
   videos that pass. This keeps the expensive classify prompt away from the bulk of data.
-- **Model label suffix on output columns** (e.g. `is_mental_health_gemma4_26b`): allows
+- **Model label suffix on output columns** (e.g. `is_psych_neurodev_narrow_gemma4_26b`): allows
   results from multiple models to coexist in the same parquet for direct comparison.
 - **Structured/guided decoding**: the model is constrained at the token level to
   produce only valid output — `TRUE`/`FALSE` for label-only mode, or a JSON object
@@ -200,8 +201,8 @@ ignored if the model's chat template doesn't recognise it.
 
 | Column | Description |
 |--------|-------------|
-| `is_mental_health_handcoded` | Ground truth for classify stage (`TRUE`/`FALSE`) |
-| `is_superficial_mental_health_handcoded` | Ground truth for screen stage |
+| `is_psych_neurodev_narrow_human` | Ground truth for classify stage (`TRUE`/`FALSE`) |
+| `is_psych_neurodev_broad_human` | Ground truth for screen stage |
 | `use` | `train` (few-shot example) or `test` (held-out evaluation) |
 | `rationale` | Explanation included in few-shot prompts for the classify stage |
 
@@ -209,7 +210,7 @@ ignored if the model's chat template doesn't recognise it.
 python classify.py ../pipeline-data/02-metadata/tiktok_metadata.parquet \
   --stage classify \
   --evaluate ../pipeline-data/03-handcoded/handcoded_examples.csv \
-  --filter is_superficial_mental_health_handcoded=TRUE \
+  --filter is_psych_neurodev_broad_human=TRUE \
   --rationale --concurrency 2 -v
 ```
 
@@ -255,6 +256,6 @@ Column names are suffixed with the model label to support multi-model comparison
 
 | Column | Stage | Values |
 |--------|-------|--------|
-| `is_mental_health_broad_<model>` | screen | `TRUE`, `FALSE`, `SKIPPED`, `UNKNOWN` |
-| `is_mental_health_<model>` | classify | `TRUE`, `FALSE`, `SKIPPED`, `UNKNOWN` |
-| `is_mental_health_<model>_rationale` | classify + `--rationale` | one-sentence explanation |
+| `is_psych_neurodev_broad_<model>` | screen | `TRUE`, `FALSE`, `SKIPPED`, `UNKNOWN` |
+| `is_psych_neurodev_narrow_<model>` | classify | `TRUE`, `FALSE`, `SKIPPED`, `UNKNOWN` |
+| `is_psych_neurodev_narrow_<model>_rationale` | classify + `--rationale` | one-sentence explanation |

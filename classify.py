@@ -2,9 +2,10 @@
 classify.py — Two-pass LLM classifier for TikTok video metadata.
 
 Pass 1 (--stage screen): broad liberal screen — labels TRUE anything that
-    might relate to mental health. Writes to is_mental_health_broad.
+    might relate to a psychiatric or neurodevelopmental condition. Writes to
+    is_psych_neurodev_broad.
 Pass 2 (--stage classify): fine-grained classification applied to rows that
-    passed the screen. Writes to is_mental_health.
+    passed the screen. Writes to is_psych_neurodev_narrow.
 
 Supports Ollama (local Mac) and vLLM (HPC) backends. Atomic checkpointing
 and full resume support.
@@ -83,8 +84,8 @@ LABELS = ["TRUE", "FALSE"]
 TEXT_COLS = ["description", "transcript", "suggested_words"]
 
 STAGE_OUTPUT_COLS = {
-    "screen":   "is_mental_health_broad",
-    "classify": "is_mental_health",
+    "screen":   "is_psych_neurodev_broad",
+    "classify": "is_psych_neurodev_narrow",
 }
 
 # ---------------------------------------------------------------------------
@@ -587,7 +588,7 @@ async def evaluate(args: argparse.Namespace) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(
-        description="Two-pass LLM classifier for TikTok mental-health content.",
+        description="Two-pass LLM classifier for TikTok psychiatric/neurodevelopmental content.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
 
@@ -634,7 +635,7 @@ def main() -> None:
     args.output_col = f"{args.output_col}_{args.model_label}"
     args.prob_col = f"prob_true_{args.model_label}"
     if args.filter is None and args.stage == "classify":
-        args.filter = f"is_mental_health_broad_{args.model_label}=TRUE"
+        args.filter = f"is_psych_neurodev_broad_{args.model_label}=TRUE"
 
     if args.evaluate:
         asyncio.run(evaluate(args))

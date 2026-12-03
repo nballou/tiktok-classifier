@@ -13,10 +13,10 @@ excluded because their label schemas don't map cleanly to TRUE/FALSE.
 Caveats
 -------
 IMHI asks "does this poster have [condition]?" while our classify pass asks
-"does this content genuinely engage with mental health?" The mapping
-yes→TRUE / no→FALSE is directionally correct but not identical, so treat
-resulting accuracy numbers as a lower-bound proxy rather than a direct
-comparison.
+"does this content genuinely engage with a diagnosable psychiatric or
+neurodevelopmental condition?" The mapping yes→TRUE / no→FALSE is
+directionally correct but not identical, so treat resulting accuracy
+numbers as a lower-bound proxy rather than a direct comparison.
 
 The post text is mapped to the `description` field; transcript and
 suggested_words are left empty, so the model sees less signal than it does
@@ -45,7 +45,7 @@ BINARY_TASKS = ["DR", "CLP", "dreaddit", "loneliness"]
 
 FIELDNAMES = [
     "url", "description", "transcript", "suggested_words",
-    "is_mental_health_handcoded", "rationale", "use",
+    "is_psych_neurodev_narrow_human", "rationale", "use",
 ]
 
 
@@ -111,12 +111,12 @@ def load_task(task: str, max_rows: int | None) -> list[dict]:
             "description": post,
             "transcript": "",
             "suggested_words": "",
-            "is_mental_health_handcoded": label,
+            "is_psych_neurodev_narrow_human": label,
             "rationale": rationale,
             "use": "test",
         })
 
-    true_n = sum(1 for r in rows if r["is_mental_health_handcoded"] == "TRUE")
+    true_n = sum(1 for r in rows if r["is_psych_neurodev_narrow_human"] == "TRUE")
     print(f"{len(rows)} rows (TRUE={true_n}, FALSE={len(rows)-true_n})")
     return rows
 
@@ -150,7 +150,7 @@ def main():
         writer.writeheader()
         writer.writerows(all_rows)
 
-    true_n = sum(1 for r in all_rows if r["is_mental_health_handcoded"] == "TRUE")
+    true_n = sum(1 for r in all_rows if r["is_psych_neurodev_narrow_human"] == "TRUE")
     print(f"\nWrote {len(all_rows)} rows → {out}")
     print(f"Label balance: TRUE={true_n} ({true_n/len(all_rows):.0%}), "
           f"FALSE={len(all_rows)-true_n} ({(len(all_rows)-true_n)/len(all_rows):.0%})")
