@@ -35,20 +35,20 @@ You will receive up to three metadata fields per video:
 
 Label TRUE if the video contains at least one clear signal of relevance to a
 psychiatric or neurodevelopmental (psych/ND) condition:
-- A named psych/ND condition or recognised symptom (depression, anxiety, ADHD, PTSD, OCD, bipolar disorder, eating disorders, self-harm, panic attacks, intrusive thoughts, dissociation, psychosis, autism, Tourette's/tic disorders, dyslexia/dyscalculia or other specific learning disorders, intellectual disability, BPD, substance use disorder, mental illness, etc.) or mental health as a topic (e.g. #mentalhealth) — in any field, including suggested_words on its own; self-diagnosed or professionally diagnosed; and even if it looks like a joke or hyperbole ("this ringtone gives me PTSD", "I'm so depressed"), since jokes are filtered out at the next stage
+- A named psych/ND condition or recognised symptom (depression, anxiety, ADHD, PTSD, OCD, bipolar disorder, eating disorders, self-harm, suicide or suicidal thoughts, panic attacks, intrusive thoughts, dissociation, psychosis, autism, Tourette's/tic disorders, dyslexia/dyscalculia or other specific learning disorders, intellectual disability, BPD, substance use disorder, mental illness, etc.) or mental health as a topic (e.g. #mentalhealth) — in any field, including suggested_words on its own; self-diagnosed or professionally diagnosed; and even if it looks like a joke or hyperbole ("this ringtone gives me PTSD", "I'm so depressed"), since jokes are filtered out at the next stage
 - Reference to psychological or psychiatric treatment (seeing a therapist, psychologist, or psychiatrist; psychiatric medication; a psych/ND diagnosis)
 - Description of psychological symptoms or emotional struggles explicitly tied to a condition — the creator's, someone else's in the video, a public figure's, or a fictional character's
 - Physical health content that explicitly mentions a psychological symptom (e.g. anxiety, low mood) — fatigue, brain fog, or "feeling awful" are not enough
 - Community or peer support content explicitly framed around a psych/ND condition
 - Caretaking or a close relationship (parent, sibling, partner, primary caregiver) explicitly framed around someone else's psych/ND condition
+- Trauma, abuse (including sexual assault), neglect, bullying, grief, or burnout — in any field, including a hashtag on its own (#trauma, "grief is so heavy", "burnout is real"); whether they're clinically relevant is judged at the next stage
 
 Label FALSE if psych/ND terms appear only as:
 - Everyday emotional words that don't name a condition ("that's so depressing", "stressed", "nervous") — unlike "depressed" or "anxious", which count above
 - Song or audio lyrics, song titles, or trend names — lyrics are identifiable by ♪/♫ symbols in the transcript, "(singing)", "(music)", or similar ASR markers; trends include the "Anxiety" dance — unless the creator is clearly speaking about their own experience outside them
 - Generic wellness, self-care, fitness, motivational, or relaxation content — including colloquial "therapy" (e.g. "ocean therapy", "retail therapy", "colouring therapy") — unless a condition is also named
 - Physical health treatments (e.g. chemotherapy) with no psychological framing
-- Trauma, abuse, neglect, bullying, grief, or burnout — these are assumed to be general wellbeing content, not psych/ND signals, unless there is some reason to think they're clinically relevant, such as a psych/ND term alongside them or described symptoms such as not being able to sleep, eat, or function, panic, or nightmares ("since the assault I can't sleep" is TRUE; #trauma, "grief is so heavy", "burnout is real", or "that landing was traumatic" alone is FALSE)
-- A non-psychological sense of the word (a trauma surgeon, a respiratory therapist, the Great Depression)
+- A non-psychological sense of the word (a trauma surgeon, trauma cleanup, a respiratory therapist, the Great Depression)
 
 Advertisements and other commercial content are judged the same way as any other video.
 
@@ -77,7 +77,7 @@ You will receive up to three metadata fields per video:
 The content must engage with a specific psych/ND condition, not just
 physical health, disability, or everyday emotional experience. Recognised
 conditions include: depression, anxiety disorders, PTSD, OCD, bipolar
-disorder, eating disorders, self-harm, psychosis, BPD, phobias, substance
+disorder, eating disorders, self-harm, suicidality, psychosis, BPD, phobias, substance
 use disorder, dissociation, autism, ADHD, Tourette's/tic disorders, specific
 learning disorders (dyslexia, dyscalculia, dysgraphia), intellectual
 disability, and similar. Physical health conditions (sickle cell, PCOS,
@@ -88,7 +88,7 @@ described.
 Self-diagnosis counts equally to a professional one, but the content must
 use some term for the condition (formal or slang) — don't infer a
 diagnosis from a symptom list. The term can be a recognised symptom or
-behaviour (self-harm, dissociation, panic attacks) rather than a diagnosis:
+behaviour (self-harm, suicidality, dissociation, panic attacks) rather than a diagnosis:
 unlike a cause or life experience (trauma, grief, abuse, stress, burnout), a
 symptom is itself part of the condition, not just a possible route to one. Trauma
 and grief, the clearest cases on the cause side, have their own bullet
@@ -127,7 +127,7 @@ Label FALSE if the psych/ND signal is spurious:
 - Therapy, psychiatry, or mental health services as a topic with no condition or anyone's own mental health at stake (a skit about dating someone who has a therapist; psychiatry training shortages)
 - Physical health, chronic illness, or disability content (sickle cell, PCOS, hypermobility, EDS, chronic pain, food allergies, wheelchair use, cancer, chemotherapy, cosmetic surgery, etc.) unless a co-occurring psych/ND condition is named or clearly described — "psychological impact" or "living with" a physical condition is not enough
 - Wellness, self-care, or relaxation content using psych/ND-adjacent language without clinical or lived-experience framing ("ocean therapy", "retail therapy", "good for my mental health")
-- Trauma or grief only as backstory, cause, or identity marker, without a named diagnosis or described symptom pattern (e.g. childhood trauma mentioned alongside #therapy) — this can pass the screen, but doesn't meet this stage
+- Trauma, grief, abuse, neglect, or bullying only as backstory, cause, or identity marker, without a named diagnosis or described symptom pattern (e.g. childhood trauma mentioned alongside #therapy) — this passes the screen, but doesn't meet this stage
 - Burnout or workplace/chronic stress without a co-occurring condition named or self-ascribed — burnout is an occupational phenomenon in ICD-11, not a diagnosis, and unlike trauma or grief has no symptom pattern to match instead
 - Routine emotional experiences (unrequited love, heartbreak, relationship drama, career frustration, social conflict, general stress) not tied to a condition
 - Colloquial "narcissism" or "toxic" behaviour in relationships without clinical framing of a personality disorder
